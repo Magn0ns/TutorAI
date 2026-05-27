@@ -1,0 +1,77 @@
+[
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 1,
+    "content": "Cross-site request forgery (CSRF)\nMario Alviano\nCyber Offense and Defense\nMain References\nBug Bounty Bootcamp – Chapter 9\nhttps://portswigger.net/web-security/csrf"
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 2,
+    "content": "OWASP Top Ten\nA broad consensus about the most critical security risks to web applications\n“A8 – Cross-Site Request Forgery (CSRF)” in OWASP Top Ten 2013.\nSafe defaults in popular frameworks reduced its incidence."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 3,
+    "content": "Cross-Site Request Forgery (CSRF)\nAttackers induce users to perform\nactions that they do not intend to perform.\nDoesn’t check if \nthe request \noriginated from a \ndifferent site"
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 4,
+    "content": "vs\nXSS vs CSRF\nhttps://portswigger.net/web-security/csrf/xss-vs-csrf\nAttackers can execute custom scripts on a victim’s\nbrowser due to improper validation and escaping.\nAttackers induce users to perform\nactions that they do not intend to perform.\nXSS gives more freedome. CSRF can only exploit already implemented actions.\nCSRF is always blind… attackers cannot observe the result of the unintended action.\nCSRF protection makes XSS more difficult,\nbut doesn’t disable XSS and it has no effect on stored XSS."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 5,
+    "content": "CSRF example (fictional)\nAfter authentication, the server ask to set \na session cookie (flagged as HttpOnly)\nThe session cookie is sent with each \nrequest (to the same domain)\nNothing wrong up to here!"
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 6,
+    "content": "Unprotected state-changing request\nAn authenticated user \nintentionally posts a message"
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 7,
+    "content": "Unprotected state-changing request\nThe attacker hosts a custom page \npointing to the unprotected endpoint\nUsers are \ninduced to click\nNo difference with\nthe genuine request"
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 8,
+    "content": "Inducing the victim to visit an attacker webpage is usually sufficient.\nThe request to the vulnerable server can be done in background\n(with an iframe or with the Fetch API)."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 9,
+    "content": "Impact\nIt depends on the vulnerable action.\nCSRF in password reset would lead to identity theft.\nCSRF in “send money” actions is also a serious problem."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 10,
+    "content": "Prevention\nCSRF tokens\nRandom and unpredictable strings in\nevery form associated with state-changing actions\n(POST, PUT, PATCH, DELETE).\nCSRF tokens should be unique for each session and form.\nhttps://portswigger.net/web-security/csrf/tokens\nCSRF tokens must be\ngenerated and stored server-side."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 11,
+    "content": "SameSite cookies\nShould this cookie be transmitted only if\nthe request originates from the same domain?\nIf yes, set SameSite=Strict\nhttps://portswigger.net/web-security/csrf/samesite-cookies\nChrome default since 2020\nSameSite=Lax\nSame domain or top-level navigation\n(click a link or type URL)\nUnsafe default (for backward compatibility)\nSameSite=None\nCookies are always transmitted\n(browser are opting out from this default)\nDon’t allow state-changing requests with the GET HTTP method!\nUsers click a forged \nlink and have their \npassword changed"
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 12,
+    "content": "Common mistakes\n CSRF tokens are often used \nonly for state-changing verbs \n(POST, PUT, PATCH, DELETE)\nIf the server doesn’t check \nthe verb, may be tricked to \nskip CSRF validation\nSimilar if omitting csrf_token in the POST request leads to skip CSRF validation."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 13,
+    "content": "Some implementations rely on \ndouble-submit CSRF tokens. The \nsame token is set as a cookie and \nput in the form. The server accepts \nthe request if the two values match.\nVery likely, the token is not stored server-side.\nIf the server is also vulnerable to some kind of session fixation attacks,\nthe csrf_token cookie can be forged to not_a_real_token, enabling CSRF."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 14,
+    "content": "XSS implies CSRF\nIf there is XSS, \nthe legitimate CSRF token\ncan be stolen."
+  },
+  {
+    "source": "09 - Cross-site request forgery (CSRF).pdf",
+    "page": 15,
+    "content": "Questions"
+  }
+]

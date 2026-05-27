@@ -1,0 +1,122 @@
+[
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 1,
+    "content": "LLM Basics\nLLM Lab 2025/2026"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 2,
+    "content": "Contact Details\n• Dr. Davide Mario Longo\n• Office in Cubo 41C, 3rd floor\n• Email: davidemario.longo@unical.it"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 3,
+    "content": "Lab Goals\nContent:\n• Call LLM APIs and design effective prompts\n• Build multi-step reasoning workflows with structured outputs\n• Implement Retrieval-Augmented Generation (RAG) for grounded answers\n• Integrate agents and external tools safely\n• Evaluate outputs for accuracy, safety, and robustness\n• Deploy a minimal end-to-end LLM-powered prototype\nCourse Theme:\nHow to understand, use, and design with LLMs"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 4,
+    "content": "Exam Information\nExam Format\n• Project-based evaluation (no written exam)\n• Build an end-to-end LLM-powered assistant\nTimeline\n• During the Lab: refine idea step by step\n• Last Lecture: submit a complete project description\n• Afterwards: develop independently until the exam"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 5,
+    "content": "Evaluation Criteria\n• Functionality: does the system work as intended?\n• Design: clarity, modularity, safe integration of tools\n• Evaluation: ability to test/critique your own system\n• Presentation: clarity of demo + explanation"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 6,
+    "content": "Project Kickoff – Start Today!\nTeam Formation\n• Groups of 2–3 students\n• Choose your teammates today!\nProject Idea\n• Brainstorm a problem your assistant will solve\n• Define the target user and core use case\n• No need for details yet — just a seed idea"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 7,
+    "content": "Today'sLab\nFocus:\nBasics + hands-on API calls\nBy the end of class:\nyou’ll have built your first chatbot!"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 8,
+    "content": "What is a Large Language Model?\n• Trained to predict the next token in a sequence\n• Learns from billions of text examples\n• Outputs text that looks fluent & coherent\nExample:\n• Context: “My favorite color is ___”\n• Next word? An English LLM should predict “blue” more often than “car”"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 9,
+    "content": "What Does “Large” Mean?\n• Model size is measured by number of parameters—internal\nvariables adjusted during training\nHistorical progression:\n• GPT (2018): 117M parameters → considered large\n• GPT-2 (2019): 1.5B parameters → previous large now small\n• Today: 100B+ parameters is the new large\n• What’s “large” is relative—it evolves with technology"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 10,
+    "content": "Tokens & Context Windows\n• Text is split into tokens (subwords/pieces)\n• Context window = memory length of the model\n• Bigger window → handle longer conversations"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 11,
+    "content": "TokenizationExample"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 12,
+    "content": "Tasks Large Language\nModels can Perform\n(Image source: Super -Natural Instructions benchmark \n(Wang et al., 2022))"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 13,
+    "content": "The Probabilistic Nature of AI\n• LLMs generate text using probability — not fixed rules.\n• Example: “What’s the best cuisine?” → multiple valid responses.\n• Probabilistic ≠ random, but it means inconsistent outputs are \npossible.\nThis leads to two major challenges:\n• Inconsistency (same input, different output)\n• Hallucination (confidently wrong or made-up content)"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 14,
+    "content": "Where Do LLMs Run?\nCloud LLMs\n• Easy to access, scalable, best \nperformance\n• Require API keys, cost money, \ndata leaves your machine\nLocal LLMs\n• Run offline, free once installed, \nprivate\n• Limited models, need strong \nhardware"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 15,
+    "content": "Ways to Use an LLM\n1. Chat Interfaces\no Tools: ChatGPT, Claude, Gemini\no Use: Natural conversation, Q&A, content creation, idea generation\n2. APIs\no Tools: OpenAI API, Anthropic API\no Use: Programmatic access to build apps, bots, or automate tasks\n3. Local Tools\no Tools: Ollama, LM Studio\no Use: Run open-source models on your machine for privacy and offline access\n4. Developer Tools\no Tools: GitHub Copilot, VS Code extensions\no Use: Coding assistance, auto-completions, and code explanations"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 16,
+    "content": "Ollama\nOllama enables running and interacting with LLMs locally\nProvides access to:\n• Llama 3.2\n• Phi 3\n• Mistral\n• Gemma 2\n• Many others...\nNow also cloud \nmodels!"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 17,
+    "content": "Ollama – Download \nDownload and run the app\nLinux:\n• > curl -fsSL https://ollama.com/install.sh | sh\nWindows/macOS:\n• Download installer from https://ollama.com/download"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 18,
+    "content": "Ollama – Fetch Models\n• Fetch a model\n> ollama pull llama3.2\n• Run a model\n> ollama run llama3.2\nMore models here: https://ollama.com/library\n• When the app is running, all models are automatically served on \nlocalhost:11434"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 19,
+    "content": "Ollama – Use Models\n• Local server at http://localhost:11434\n• > curl http://localhost:11434/api/generate -d '{ \"model\": \"llama3\" , \n\"prompt\": \"Explain relativity. \" }'"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 20,
+    "content": "Ollama – Run App"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 21,
+    "content": "Using Ollama via API through Python\nEndpoint: POST http://localhost:11434/api/generate (or …/api/chat)\nHeaders: Content-Type: application/json\nMessages: depends on the endpoint, see code\nChat endpoint –roles:\n• system\n• user\n• assistant"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 22,
+    "content": "LLM Settings (1)\nTemperature: Controls randomness\n• Low = deterministic, fact-based (e.g., QA)\n• High = diverse, creative (e.g., poetry)\nTop P (Nucleus Sampling): Limits output to top P% probable words\n• Low = more focused, confident\n• High = more varied, exploratory\nChange either Temperature OR Top P — not both"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 23,
+    "content": "LLM Settings (2)\nMax Length: Caps total number of tokens in the response\no Controls cost, verbosity, and prevents rambling\nStop Sequences: Stops generation when a specific string appears\no Use to limit list size or force structure\nFrequency Penalty: Penalizes repeated words based on count\no Higher = less repetition\nPresence Penalty: Penalizes repeated words equally\no Encourages new ideas, avoids loops\nChange either Frequency OR Presence — not both"
+  },
+  {
+    "source": "LAB01_LLM_Basics.pdf",
+    "page": 24,
+    "content": "Exercise\nGoal: Create a simple chatbot that answers user questions\nLoop:\n• Take user input\n• Send to LLM (API call or local Ollama)\n• Return & display the response\nOptional: Experiment with LLM settings (temperature, max tokens, \nmodel choice) to see how responses change."
+  }
+]

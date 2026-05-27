@@ -1,0 +1,8 @@
+streamlit>=1.36
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-text-splitters>=0.3
+langchain-ollama>=0.2
+langchain-huggingface>=0.1
+sentence-transformers>=2.7
+pypdf>=4.0

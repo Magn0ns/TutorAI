@@ -1,0 +1,97 @@
+[
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 1,
+    "content": "Cross-site scripting\nMario Alviano\nCyber Offense and Defense\nMain References\nBug Bounty Bootcamp – Chapter 6\nhttps://portswigger.net/web-security/cross-site-scripting"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 2,
+    "content": "OWASP Top Ten\nA broad consensus about the most critical security risks to web applications"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 3,
+    "content": "Cross-Site Scripting (XSS)\nIt’s echoed in the web page\nAttackers can execute custom scripts on a victim’s\nbrowser due to improper validation and escaping.\nSensitive data are leaked or \nunintended actions are performed\nOften JavaScript,\nbut can also be\nHTML or anything\ninterpreted by\nthe browser."
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 4,
+    "content": "Categories\nReflected XSS\nThe malicious script comes from the current request and\nits effects are reflected in the response.\nAttackers forge malicious requests and induce the victim to send that request.\nStored XSS\nThe malicious script comes from the database due to some previous requests.\nAll users of the insecure website are potentially affected by the injection.\nAttackers wait for the victim to activate the malicious script.\nDOM-based XSS\nThe vulnerability exists in client-side code (not in server-side code).\nFrontend JavaScript code interprets untrusted input as code\n(eg. using the eval() function)."
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 5,
+    "content": "User input is reflected in the \npage. Try to add some tags!\nReflected XSS"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 6,
+    "content": "This is my \n“email”...\nResponse content will trigger the \nbrowser to visit attacker.com\nThis is our browser… so we are attacking ourselves at the moment!\nhttps://portswigger.net/web-security/cross-site-scripting/reflected"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 7,
+    "content": "Inject yourself to confirm XSS, then send a \nlink to the victim (if XSS is on a GET form)\nIf XSS is on a POST form, the attacker will host a webpage\ntriggering the POST request with a malicious content and\nwill try to induce the victim to visit that page.\nOften this is the payload, visit a \nlanding page and provide cookies\nThe HttpOnly flag was introduced to mitigate XSS."
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 8,
+    "content": "Stored XSS\nhttps://portswigger.net/web-security/cross-site-scripting/stored\nA more severe vulnerability!\nIt may reach many users simultaneously.\nDoesn’t need to be triggered by users\n(reflected XSS requires the victim to click a forged link)\nClassic example\nThe attacker posts a script in a forum.\nThe script is loaded by all users of the forum.\nIf the script is interpreted as code, all users are affected."
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 9,
+    "content": "Blind XSS\nA stored XSS executed in another part of the application or in\nanother application that you cannot see (like second-order SQLi).\nFor example, malicious script sent via feedback forms and\nexecuted by the administrator in the dashboard."
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 10,
+    "content": "DOM-based XSS\nSimilar to reflected XSS, but without involving the server!\nThe vulnerability is in the client-side code. Untrusted input is used\nimproperly by the client-side code and used to render HTML elements.\nhttp://example.com/#interesting_section\nNo sanification, \nno validation\nThe fragment doesn’t \neven reach the server"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 11,
+    "content": "Self-XSS\nSocial engineering to induce\nthe victim run code on their browser.\nWe hosted the website of the conference on Google Sites and printed proceedings with Springer.\nSpringer allowed free download to requests coming from our website (based on the referer header).\nThe referer header is not sent to external links anymore, unless a weaker policy is specified, and\nGoogle Sites do not allow to specify a referer policy… what a nightmare!"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 12,
+    "content": "Self-XSS\nSocial engineering to induce\nthe victim run code on their browser."
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 13,
+    "content": "Prevention\n● Validate input!\n● I suggest to not sanitize too much (why would I want to process a suspicious request?!?)\n● Example: If you drop “<script>” substrings, I will send “<s<script>cript>”\n● Escape output\n● Use well established libraries and frameworks (I suggest Svelte)\n● Flag as HttpOnly all cookies that are not expected to be accessible from JavaScript\n● Session cookies for sure\n● Restrict what can be loaded by setting a Content Security Policy (powerful, but not simple)\n● script-src 'self'\n● script-src https://scripts.normal-website.com\n● img-src 'self'\n● img-src https://images.normal-website.com\nA good starting point to define a Content Security Policy\ndefault-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none';"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 14,
+    "content": "Find XSS\nIdentify input that is \nreflected or stored\nUse easy-to-spot \npayload (like an alert)\nIf the alert is shown, \nthere is XSS"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 15,
+    "content": "Use JavaScript events (more often the onerror event)\nLet the browser visit javascript: URLs\nYou can use the data: scheme\nAnd you may want to encode \nthe payload to bypass filters"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 16,
+    "content": "You may need to close some string \n(like for SQLi) and previous tags"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 17,
+    "content": "Bypass filters\nIf the filter is case sentive… pLaY With iT!\nIf specific chars or strings are disabled, like double quotes, encode them"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 18,
+    "content": "Don’t underestimate it\nNo need to execute code to have problems.\nYou don’t want arbitrary strings to be printed on your page!"
+  },
+  {
+    "source": "08 - Cross-site scripting (XSS).pdf",
+    "page": 19,
+    "content": "Questions"
+  }
+]

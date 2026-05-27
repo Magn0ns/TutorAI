@@ -1,0 +1,62 @@
+[
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 1,
+    "content": "OAuth authentication\nMario Alviano\nCyber Offense and Defense\nMain References\nBug Bounty Bootcamp – Chapter 20 (something)\nhttps://portswigger.net/web-security/oauth"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 2,
+    "content": "OWASP Top Ten\nA broad consensus about the most critical security risks to web applications"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 3,
+    "content": "Single Sign-On (SSO)\nAllows users to access multiple services\nwithout logging in multiple times.\nIt’s a token-based protocol, often built using OAuth 2.0"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 4,
+    "content": "How Oauth works\nUser want to access\nservice provider\nCredentials stored \nin a different server\nHow can the service provider recognize\nusers without asking their credentials?"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 5,
+    "content": "The service provider requests access to user information from the identity provider.\nRequested permissions and pieces of data will go under the name of scope.\nThe identity provider creates a unique access token to grant access to the scope.\nThe service provider (eg. a \nfrontend app) sends a request \nto the identity provider\nIt’s me, the service provider\n(CLIENT_ID in allow list)\nCSRF token\nI need access \nto this scope If OK, redirect to this callback\n(in allow list of CLIENT_ID).\nFor the code grant type, it \nshould be an endpoint storing \nthe code on the backend."
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 6,
+    "content": "At this point all communication is backend-to-backend.\nStore this authorization code \nin the backend\nThe service provider can \nexchange the authorization \ncode for an access token"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 7,
+    "content": "The access token must \nbe stored in the backend.\nUsually there is also a \nrefresh token.\nThe access token is finally \nused to witness authentication"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 8,
+    "content": "Summary of code grant type (or flow)\nIt’s the most secure\nbecause all sensitive\ncommunication happens\nbackend-to-backend.\nWhat if you don’t have\na backend (eg.\nsingle-page apps)?!?\nUse the weaker\nimplicit grant type.\nNo authorization token.\nKeep in mind that\nthe access token is\nexposend in the browser."
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 9,
+    "content": "Summary of implicit grant type (or flow)\nIf the single-page app\nis hosted in the same\ndomain of the identity\nprovider, use\nsession-based\nauthentication.\nIt’s safer!\nDeprecated in favor of\nAuthorization Code Flow\nwith Proof Key for Code Exchange\n(PKCE, pronunced “pixie”)\nPKCE fixes some vulnerabilities\nfor mobile apps\n(not really for web app)"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 10,
+    "content": "dumbo.alviano.net server.alviano.net\nI just use this to achieve session-based authentication."
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 11,
+    "content": "Vulnerabilities\n● Open redirects lead to token theft\n● Use allow lists\n● Improper validation\n● Use allow lists\n● Custom implementations\n● Use well established libraries\n● Excessive trust on confidentiality of tokens stored in the browser\n● There is no way to make the implicit grant type 100% safe\n● If there is XSS, tokens can be stolen\n● Application storage is better than cookies\n● At least data is not transmitted with every request\n● Session storage is better than application storage\n● Different tabs, different data\n● Browser memory is better than session storage\n● Must study the source code to find data"
+  },
+  {
+    "source": "12 - OAuth authentication.pdf",
+    "page": 12,
+    "content": "Questions"
+  }
+]

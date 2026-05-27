@@ -1,0 +1,24 @@
+{
+  "files": {
+    "08 - Cross-site scripting (XSS).pdf": {
+      "sha256": "c5d9d8da130fc6c1adb838cc87584a75dde8b43096928a116ca4387daf18794e",
+      "index_json": "data/index/08 - Cross-site scripting (XSS).extracted.json"
+    },
+    "09 - Cross-site request forgery (CSRF).pdf": {
+      "sha256": "6ea91f35d6c6f2e5f607ce52f9242fe6917e64b40fdcf48e6b72735c3b47cde2",
+      "index_json": "data/index/09 - Cross-site request forgery (CSRF).extracted.json"
+    },
+    "12 - OAuth authentication.pdf": {
+      "sha256": "362cb95b6541f202596748aae52eb25ea03db3a5b16a7ece874ba2fd1c05d84b",
+      "index_json": "data/index/12 - OAuth authentication.extracted.json"
+    },
+    "LAB01-02_Using Large Language Models.pdf": {
+      "sha256": "00111b655bbb9d8666fef8fee58e2561de9bc499a26b76ff703e8caab70d41bc",
+      "index_json": "data/index/LAB01-02_Using Large Language Models.extracted.json"
+    },
+    "LAB01_LLM_Basics.pdf": {
+      "sha256": "431948408b549d0745962595655797ebdc9c59fedc5aa48b4308830967fb6b72",
+      "index_json": "data/index/LAB01_LLM_Basics.extracted.json"
+    }
+  }
+}

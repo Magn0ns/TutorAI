@@ -1,0 +1,53 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE / editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Testing / coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- Project-specific ---
+# Generated index artifacts (rebuilt by scripts/build_slides_index.py)
+data/index/*.extracted.json
+data/index/manifest.json
+
+# Optional: do NOT commit the user's PDFs.
+# Comment the following line out if your repo *should* ship example PDFs.
+data/raw/
+
+# Old / legacy layouts
+data/slides_index.json
+data/courses/
+
+# Hugging Face / sentence-transformers cache (if accidentally placed here)
+.cache/
+models/
